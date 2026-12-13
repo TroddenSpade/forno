@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make better pizza at home. Calculate dough for seven iconic pizza styles and follow tested, step-by-step recipes.">
+  <meta name="theme-color" content="#233b2d">
+  <title>Forno — Pizza Dough Calculator & Recipes</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="top-note">
+    <p><span class="top-note-dot"></span> Good dough takes time. Great pizza is worth it.</p>
+    <span>THE HOME PIZZA HANDBOOK</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Forno home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 35.5 17.8 6.8a4 4 0 0 1 5.7-2C33.8 10.4 39 21 37 31.1a4 4 0 0 1-4.8 3.1L9.1 40a2.6 2.6 0 0 1-2.1-4.5Z" fill="currentColor"/><path d="m12 33 9.1-22.1c8.2 4.4 12.5 11 12.8 18.6L12 33Z" fill="#f6e9cc"/><circle cx="22" cy="19" r="3" fill="currentColor"/><circle cx="26.5" cy="27" r="2.6" fill="currentColor"/><circle cx="17" cy="28" r="2.2" fill="currentColor"/></svg>
+      <span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="index.html" aria-current="page">Dough calculator</a>
+      <a href="recipes.html">Recipes <span>07</span></a>
+    </nav>
+    <a class="header-cta" href="#calculator">Let's bake <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Flour. Water. Salt. Yeast.</div>
+        <h1>Your best pizza starts with <em>the dough.</em></h1>
+        <p class="hero-intro">From Naples to Detroit, every unforgettable pizza begins the same way. Choose your style, set your plans, and let us do the math.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#calculator">Calculate your dough <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="recipes.html">Explore the recipes <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof" aria-label="Seven classic pizza styles">
+          <div class="mini-mark" aria-hidden="true">✳</div>
+          <p><strong>7 iconic styles.</strong><br>One little calculator.</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a freshly baked pepperoni and basil pizza" role="img">
+        <span class="art-caption art-caption-top">MADE BY HAND<br>BAKED WITH HEART</span>
+        <div class="pizza-shadow"></div>
+        <div class="pizza">
+          <div class="pizza-sauce"></div>
+          <div class="pizza-cheese"></div>
+          <span class="pepperoni p1"></span><span class="pepperoni p2"></span><span class="pepperoni p3"></span><span class="pepperoni p4"></span><span class="pepperoni p5"></span><span class="pepperoni p6"></span><span class="pepperoni p7"></span>
+          <span class="basil b1"></span><span class="basil b2"></span><span class="basil b3"></span>
+          <span class="crust-char c1"></span><span class="crust-char c2"></span><span class="crust-char c3"></span><span class="crust-char c4"></span><span class="crust-char c5"></span>
+        </div>
+        <div class="round-stamp"><span>PIZZA IS ALWAYS</span><strong>A GOOD<br>IDEA</strong><span>✳ &nbsp; FORNO &nbsp; ✳</span></div>
+        <span class="art-caption art-caption-bottom">NAPOLI · ROMA · NEW YORK<br>DETROIT · CHICAGO · SICILIA</span>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow eyebrow-light"><span></span> Your dough, down to the gram</div>
+          <h2 id="calculator-title">Let's make dough.</h2>
+        </div>
+        <p>Tell us what you're craving. We'll turn a few simple choices into your exact dough recipe.</p>
+      </div>
+
+      <div class="calculator-shell">
+        <form class="calculator-controls" id="dough-form">
+          <div class="control-heading"><span>01</span><h3>Choose your style</h3></div>
+          <label class="field-label" for="pizza-style">Pizza style</label>
+          <div class="select-wrap">
+            <select id="pizza-style" name="style"></select>
+            <span aria-hidden="true">⌄</span>
+          </div>
+          <div class="style-note" id="style-note"></div>
+
+          <div class="form-divider"></div>
+          <div class="control-heading"><span>02</span><h3>Set the quantities</h3></div>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="pizza-count">Number of pizzas</label>
+              <div class="stepper">
+                <button type="button" id="count-minus" aria-label="One fewer pizza">−</button>
+                <input id="pizza-count" name="count" type="number" min="1" max="24" value="2" inputmode="numeric">
+                <button type="button" id="count-plus" aria-label="One more pizza">+</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="pizza-size">Pizza / pan size</label>
+              <div class="select-wrap select-small">
+                <select id="pizza-size" name="size"></select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+            </div>
+          </div>
+          <div class="range-heading">
+            <label class="field-label" for="hydration">Hydration</label>
+            <output id="hydration-value" for="hydration">65%</output>
+          </div>
+          <input class="range-input" id="hydration" name="hydration" type="range" min="55" max="75" value="65">
+          <div class="range-labels"><span>Lower · easier to handle</span><span>Higher · airier crumb</span></div>
+
+          <div class="form-divider"></div>
+          <div class="control-heading"><span>03</span><h3>Plan your bake</h3></div>
+          <label class="field-label" for="fermentation">Fermentation time</label>
+          <div class="select-wrap">
+            <select id="fermentation" name="fermentation"></select>
+            <span aria-hidden="true">⌄</span>
+          </div>
+          <label class="field-label field-label-spaced" for="yeast-type">Yeast type</label>
+          <div class="yeast-options" role="group" aria-label="Yeast type">
+            <label><input type="radio" name="yeast" value="instant" checked><span>Instant</span></label>
+            <label><input type="radio" name="yeast" value="active"><span>Active dry</span></label>
+            <label><input type="radio" name="yeast" value="fresh"><span>Fresh</span></label>
+          </div>
+        </form>
+
+        <section class="dough-result" aria-labelledby="result-title" aria-live="polite">
+          <div class="result-topline">
+            <div>
+              <span class="result-kicker">YOUR DOUGH RECIPE</span>
+              <h3 id="result-title">Neapolitan</h3>
+            </div>
+            <span class="result-origin" id="result-origin">Naples, Italy</span>
+          </div>
+          <p class="result-summary" id="result-summary"></p>
+
+          <div class="ingredient-list">
+            <div class="ingredient-row ingredient-header"><span>Ingredient</span><span>Weight</span></div>
+            <div class="ingredient-row"><span><i class="ingredient-dot flour-dot"></i><span id="flour-label">00 flour</span><small>100%</small></span><strong id="flour-amount">—</strong></div>
+            <div class="ingredient-row"><span><i class="ingredient-dot water-dot"></i>Water <small id="water-percent">65%</small></span><strong id="water-amount">—</strong></div>
+            <div class="ingredient-row"><span><i class="ingredient-dot salt-dot"></i>Fine sea salt <small id="salt-percent"></small></span><strong id="salt-amount">—</strong></div>
+            <div class="ingredient-row"><span><i class="ingredient-dot yeast-dot"></i><span id="yeast-label">Instant dry yeast</span> <small id="yeast-percent"></small></span><strong id="yeast-amount">—</strong></div>
+            <div class="ingredient-row optional-ingredient" id="oil-row"><span><i class="ingredient-dot oil-dot"></i>Olive oil <small id="oil-percent"></small></span><strong id="oil-amount">—</strong></div>
+            <div class="ingredient-row optional-ingredient" id="sugar-row"><span><i class="ingredient-dot sugar-dot"></i>Sugar <small id="sugar-percent"></small></span><strong id="sugar-amount">—</strong></div>
+          </div>
+
+          <div class="dough-total">
+            <div><span>TOTAL DOUGH</span><strong id="total-weight">—</strong></div>
+            <div><span>PER PIZZA</span><strong id="ball-weight">—</strong></div>
+            <div><span>BAKE AT HOME</span><strong id="home-temperature">—</strong></div>
+          </div>
+          <p class="result-tip"><span aria-hidden="true">✳</span><span id="result-tip-text"></span></p>
+          <div class="result-actions">
+            <a class="button button-cream" id="view-recipe" href="recipes.html#neapolitan">View the full recipe <span aria-hidden="true">↗</span></a>
+            <button class="print-button" type="button" id="print-recipe" aria-label="Print this dough recipe" title="Print this dough recipe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+      <p class="calculator-footnote"><span>Baker's math, made simple.</span> All percentages are based on flour weight. Ingredient amounts are rounded for home baking.</p>
+    </section>
+
+    <section class="styles-section" aria-labelledby="styles-title">
+      <div class="section-heading styles-heading">
+        <div>
+          <div class="eyebrow"><span></span> A world of pizza</div>
+          <h2 id="styles-title">Find your favorite slice.</h2>
+        </div>
+        <a class="text-link" href="recipes.html">See all 7 recipes <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="style-cards">
+        <a class="style-card style-card-featured" href="recipes.html#neapolitan">
+          <span class="card-number">01 / NAPOLI</span>
+          <div class="card-pizza card-pizza-neapolitan" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+          <div><h3>Neapolitan</h3><p>Soft, airy & leopard-spotted</p><span class="card-arrow">↗</span></div>
+        </a>
+        <a class="style-card" href="recipes.html#newyork">
+          <span class="card-number">05 / NEW YORK</span>
+          <div class="card-pizza card-pizza-newyork" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <div><h3>New York</h3><p>Wide, foldable & satisfyingly chewy</p><span class="card-arrow">↗</span></div>
+        </a>
+        <a class="style-card" href="recipes.html#detroit">
+          <span class="card-number">07 / DETROIT</span>
+          <div class="card-pizza card-pizza-detroit" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+          <div><h3>Detroit</h3><p>Airy, cheesy & caramelized at the edges</p><span class="card-arrow">↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="wisdom-section">
+      <div class="wisdom-quote">
+        <span class="quote-mark">“</span>
+        <blockquote>The secret ingredient isn't on the dough. It's in the <em>time</em> you give it.</blockquote>
+        <p>— EVERY GOOD PIZZAILO, EVER</p>
+      </div>
+      <div class="wisdom-tips">
+        <div><span>01</span><h3>Weigh everything</h3><p>A digital scale is the shortest path to consistent dough. Yes, even the water.</p></div>
+        <div><span>02</span><h3>Give it time</h3><p>Slow fermentation builds flavor and texture that no extra ingredient can replace.</p></div>
+        <div><span>03</span><h3>Turn up the heat</h3><p>Preheat your stone or steel thoroughly. A hot surface makes a crisp, airy crust.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand brand-footer" href="index.html"><span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span></a>
+      <p>Flour on your hands.<br>Pizza in your heart.</p>
+      <a class="button button-outline" href="#calculator">Back to the calculator ↑</a>
+    </div>
+    <div class="footer-bottom"><span>Made with patience & a little olive oil.</span><span>© <span id="current-year">2026</span> FORNO</span></div>
+  </footer>
+</body>
+</html>

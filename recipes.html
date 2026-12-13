@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seven iconic pizza recipes: Neapolitan, classic Italian, Sicilian, Tonda Romana, New York, Chicago deep dish, and Detroit.">
+  <meta name="theme-color" content="#233b2d">
+  <title>Pizza Recipes — Forno</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="recipes.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="top-note">
+    <p><span class="top-note-dot"></span> Good dough takes time. Great pizza is worth it.</p>
+    <span>THE HOME PIZZA HANDBOOK</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Forno home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 35.5 17.8 6.8a4 4 0 0 1 5.7-2C33.8 10.4 39 21 37 31.1a4 4 0 0 1-4.8 3.1L9.1 40a2.6 2.6 0 0 1-2.1-4.5Z" fill="currentColor"/><path d="m12 33 9.1-22.1c8.2 4.4 12.5 11 12.8 18.6L12 33Z" fill="#f6e9cc"/><circle cx="22" cy="19" r="3" fill="currentColor"/><circle cx="26.5" cy="27" r="2.6" fill="currentColor"/><circle cx="17" cy="28" r="2.2" fill="currentColor"/></svg>
+      <span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dough calculator</a>
+      <a class="active" href="recipes.html" aria-current="page">Recipes <span>07</span></a>
+    </nav>
+    <a class="header-cta" href="index.html#calculator">Let's bake <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="main">
+    <section class="recipes-hero">
+      <div>
+        <div class="eyebrow"><span></span> The Forno recipe book</div>
+        <h1>Seven cities.<br>Seven ways to <em>pizza.</em></h1>
+      </div>
+      <p>Every style has its own rhythm. Find the dough, ingredients, and techniques you need to bring these iconic pizzas into your home kitchen—one delicious bake at a time.</p>
+    </section>
+
+    <nav class="recipe-jump-wrap" aria-label="Jump to a recipe">
+      <span class="recipe-jump-label">PICK YOUR STYLE</span>
+      <div class="recipe-jump" id="recipe-jump"></div>
+    </nav>
+
+    <div class="recipe-book" id="recipe-book"></div>
+
+    <section class="recipes-bottom-cta">
+      <div><h2>Need a different amount of dough?</h2><p>Choose a style and quantity. Our calculator will handle the baker's math.</p></div>
+      <a class="button button-primary" href="index.html#calculator">Open the dough calculator <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand brand-footer" href="index.html"><span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span></a>
+      <p>Flour on your hands.<br>Pizza in your heart.</p>
+      <a class="button button-outline" href="#main">Back to the top ↑</a>
+    </div>
+    <div class="footer-bottom"><span>Made with patience & a little olive oil.</span><span>© <span id="current-year">2026</span> FORNO</span></div>
+  </footer>
+</body>
+</html>
