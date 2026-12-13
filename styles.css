@@ -237,19 +237,32 @@ img, svg { display: block; max-width: 100%; }
 .recipe-banner { position: relative; min-height: 220px; padding: 35px 40px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; overflow: hidden; background: #eee4d1; }
 .recipe-banner::before { content: ""; position: absolute; right: 110px; top: -160px; width: 430px; height: 430px; border: 1px solid rgba(110,91,60,.12); border-radius: 50%; box-shadow: 0 0 0 50px rgba(255,255,255,.09), 0 0 0 100px rgba(255,255,255,.08); }
 .recipe-banner-copy { position: relative; z-index: 1; max-width: 62%; }
-.recipe-map { position: absolute; z-index: 0; right: 15px; top: 0; width: 58%; height: 100%; overflow: visible; opacity: .68; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 24%); mask-image: linear-gradient(to right, transparent, #000 24%); }
-.recipe-map path { vector-effect: non-scaling-stroke; }
-.recipe-map .map-land { fill: #d7cbb4; stroke: #aa9c82; stroke-width: 1; }
-.recipe-map .map-water { fill: #c7d2c8; stroke: none; opacity: .8; }
-.recipe-map .map-coast { fill: none; stroke: #8c9c8c; stroke-width: 1.5; }
-.recipe-map .map-major { fill: none; stroke: #95886f; stroke-width: 1.2; opacity: .65; }
-.recipe-map .map-minor { fill: none; stroke: #aa9d84; stroke-width: .7; opacity: .55; }
-.recipe-map .map-landmark { fill: none; stroke: #9a8a6e; stroke-width: 1; opacity: .7; }
-.recipe-map .map-water-label { fill: #839086; font-family: var(--sans); font-size: 6px; letter-spacing: 2px; }
-.recipe-map .map-city { fill: #756a57; font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; }
-.recipe-map .map-coordinates { fill: #968b76; font-family: var(--sans); font-size: 6px; letter-spacing: 1px; }
-.recipe-map .map-pin-pulse { fill: var(--recipe-accent); opacity: .1; }
-.recipe-map .map-pin-ring { fill: var(--paper); stroke: var(--recipe-accent); stroke-width: 1.5; }
+.recipe-map { position: absolute; z-index: 0; right: 15px; top: 0; width: 61%; height: 100%; overflow: visible; opacity: .78; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
+.recipe-map path, .recipe-map circle { vector-effect: non-scaling-stroke; }
+.recipe-map path { stroke-linecap: round; stroke-linejoin: round; }
+.recipe-map .map-land { fill: #ddd2bb; stroke: #aa9c82; stroke-width: 1; }
+.recipe-map .map-manhattan { fill: #e4d8bf; }
+.recipe-map .map-water { fill: #c7d5cf; stroke: none; opacity: .8; }
+.recipe-map .map-river { fill: #b6ccc6; opacity: 1; }
+.recipe-map .map-coast { fill: none; stroke: #80998d; stroke-width: 1.35; }
+.recipe-map .map-major { fill: none; stroke: #94856a; stroke-width: 1.15; opacity: .65; }
+.recipe-map .map-minor { fill: none; stroke: #ac9e82; stroke-width: .65; opacity: .38; }
+.recipe-map .map-route { fill: none; stroke: var(--recipe-accent); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .6; }
+.recipe-map .map-region, .recipe-map .map-neighborhood { fill: none; stroke: #a39478; stroke-width: .8; stroke-dasharray: 2 3; opacity: .65; }
+.recipe-map .map-park, .recipe-map .map-island { fill: #b5c19b; stroke: #8e9f79; stroke-width: .7; opacity: .85; }
+.recipe-map .map-trees { fill: #7f976c; opacity: .8; }
+.recipe-map .map-landmark { fill: none; stroke: #927e5e; stroke-width: 1.2; opacity: .85; }
+.recipe-map .map-mountain { fill: #c6b99d; stroke: #9a8a6c; stroke-width: .8; }
+.recipe-map .map-mountain-cap { fill: #eee5d2; stroke: none; }
+.recipe-map .map-bridge { fill: none; stroke: #9b8b70; stroke-width: 1; opacity: .75; }
+.recipe-map .map-waves { fill: none; stroke: #829f97; stroke-width: .7; opacity: .55; }
+.recipe-map .map-city-dots { fill: #8f795b; }
+.recipe-map .map-water-label { fill: #708d84; font-family: var(--sans); font-size: 6px; letter-spacing: 1.7px; }
+.recipe-map .map-place-label { fill: #796e59; font-family: var(--sans); font-size: 5.5px; font-weight: 600; letter-spacing: .7px; paint-order: stroke; stroke: #e6dcc7; stroke-width: 1.5px; stroke-opacity: .65; }
+.recipe-map .map-city { fill: #675e4e; font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; }
+.recipe-map .map-coordinates { fill: #8c806b; font-family: var(--sans); font-size: 6px; letter-spacing: 1px; }
+.recipe-map .map-pin-pulse { fill: var(--recipe-accent); opacity: .13; }
+.recipe-map .map-pin-ring { fill: var(--paper); stroke: var(--recipe-accent); stroke-width: 2; }
 .recipe-map .map-pin-dot { fill: var(--recipe-accent); }
 .recipe-number { display: block; margin-bottom: 10px; color: var(--recipe-accent); font-size: 9px; font-weight: 700; letter-spacing: .15em; }
 .recipe-banner h2 { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4.3vw, 54px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
