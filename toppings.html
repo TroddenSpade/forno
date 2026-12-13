@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fourteen famous pizzeria toppings with ingredient quantities for homemade pizza: Margherita, Pepperoni, Diavola, Quattro Formaggi, and more.">
+  <meta name="theme-color" content="#233b2d">
+  <title>The Pizza Menu — Forno</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="pizza-toppings-data.js" defer></script>
+  <script src="toppings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="top-note">
+    <p><span class="top-note-dot"></span> Good dough takes time. Great pizza is worth it.</p>
+    <span>THE HOME PIZZA HANDBOOK</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Forno home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 35.5 17.8 6.8a4 4 0 0 1 5.7-2C33.8 10.4 39 21 37 31.1a4 4 0 0 1-4.8 3.1L9.1 40a2.6 2.6 0 0 1-2.1-4.5Z" fill="currentColor"/><path d="m12 33 9.1-22.1c8.2 4.4 12.5 11 12.8 18.6L12 33Z" fill="#f6e9cc"/><circle cx="22" cy="19" r="3" fill="currentColor"/><circle cx="26.5" cy="27" r="2.6" fill="currentColor"/><circle cx="17" cy="28" r="2.2" fill="currentColor"/></svg>
+      <span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Dough calculator</a>
+      <a href="recipes.html">Dough recipes <span>07</span></a>
+      <a class="active" href="toppings.html" aria-current="page">Pizza menu <span>14</span></a>
+    </nav>
+    <a class="header-cta" href="index.html#calculator">Let's bake <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="main">
+    <section class="menu-hero">
+      <div class="menu-hero-copy">
+        <div class="eyebrow"><span></span> The restaurant menu, made at home</div>
+        <h1>Famous pizzas.<br><em>Made by you.</em></h1>
+        <p>From the three-ingredient perfection of a Margherita to a fully loaded Meat Lovers. Find your favorite, check your shopping list, and make it your own.</p>
+        <a class="text-link" href="#pizza-menu">Browse the menu <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="menu-poster" aria-hidden="true">
+        <span class="menu-poster-small">FORNO PRESENTS</span>
+        <strong>THE<br>GREATEST<br><em>SLICES.</em></strong>
+        <div class="menu-poster-rule"></div>
+        <span class="menu-poster-count">14 <small>RESTAURANT FAVORITES</small></span>
+        <span class="menu-poster-bottom">TOMATO · CHEESE · A LITTLE IMAGINATION</span>
+      </div>
+    </section>
+
+    <section class="pizza-menu-section" id="pizza-menu" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <div><span class="menu-overline">PICK YOUR CRAVING</span><h2 id="menu-title">The pizza menu.</h2></div>
+        <p>Topping quantities are for one <strong>30 cm / 12 in</strong> pizza.<br>Adjust to your taste—and your dough.</p>
+      </div>
+      <div class="menu-toolbar">
+        <div class="menu-filters" role="group" aria-label="Filter pizzas">
+          <button type="button" class="active" data-filter="all" aria-pressed="true">All pizzas <span>14</span></button>
+          <button type="button" data-filter="classic" aria-pressed="false">Classics</button>
+          <button type="button" data-filter="meat" aria-pressed="false">Meat lovers</button>
+          <button type="button" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+          <button type="button" data-filter="white" aria-pressed="false">White pizzas</button>
+        </div>
+        <label class="menu-search">
+          <span class="sr-only">Search the pizza menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="menu-search" type="search" placeholder="Search pizza or ingredient…" autocomplete="off">
+        </label>
+      </div>
+      <p class="menu-results" id="menu-results" aria-live="polite">Showing all 14 pizzas</p>
+      <div class="pizza-menu-grid" id="pizza-menu-grid"></div>
+      <div class="menu-empty" id="menu-empty" hidden>
+        <span>✳</span><h3>No pizza found.</h3><p>Try another ingredient or clear your filters.</p><button type="button" id="clear-menu">Show the full menu</button>
+      </div>
+    </section>
+
+    <section class="topping-guide">
+      <div><span class="menu-overline">A FEW PIZZERIA SECRETS</span><h2>Top it like you mean it.</h2></div>
+      <div class="topping-guide-grid">
+        <article><span>01</span><h3>Less really is more</h3><p>Too much sauce or cheese weighs down the dough and stops the center from baking properly.</p></article>
+        <article><span>02</span><h3>Keep water out</h3><p>Drain mozzarella and pat vegetables dry. Excess moisture is the enemy of a crisp crust.</p></article>
+        <article><span>03</span><h3>Finish fresh</h3><p>Add basil, rocket, cured ham, and delicate cheeses after baking to preserve their flavor and texture.</p></article>
+      </div>
+    </section>
+
+    <section class="recipes-bottom-cta">
+      <div><h2>First, you need a great dough.</h2><p>Pick a style and let our calculator work out the exact ingredients.</p></div>
+      <a class="button button-primary" href="index.html#calculator">Make your dough <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand brand-footer" href="index.html"><span>forno<span class="brand-period">.</span><small>PIZZA AT HOME</small></span></a>
+      <p>Flour on your hands.<br>Pizza in your heart.</p>
+      <a class="button button-outline" href="#main">Back to the top ↑</a>
+    </div>
+    <div class="footer-bottom"><span>Made with patience & a little olive oil.</span><span>© <span id="current-year">2026</span> FORNO</span></div>
+  </footer>
+</body>
+</html>

@@ -6,6 +6,8 @@ A responsive, dependency-free pizza dough calculator and recipe book.
 - Dough quantities calculated using baker's percentages.
 - Adjustable pizza count, size, hydration, fermentation time, and yeast type.
 - Complete ingredients and step-by-step methods for every style.
+- Decorative city and region maps behind every dough recipe header.
+- A searchable, filterable menu of 14 famous pizza topping combinations.
 - Printable dough recipes and tick-off ingredient lists.
 
 ## Run locally

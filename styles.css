@@ -236,7 +236,21 @@ img, svg { display: block; max-width: 100%; }
 .recipe-article:target { outline: 3px solid color-mix(in srgb, var(--recipe-accent) 55%, transparent); outline-offset: 5px; }
 .recipe-banner { position: relative; min-height: 220px; padding: 35px 40px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; overflow: hidden; background: #eee4d1; }
 .recipe-banner::before { content: ""; position: absolute; right: 110px; top: -160px; width: 430px; height: 430px; border: 1px solid rgba(110,91,60,.12); border-radius: 50%; box-shadow: 0 0 0 50px rgba(255,255,255,.09), 0 0 0 100px rgba(255,255,255,.08); }
-.recipe-banner-copy { position: relative; z-index: 1; }
+.recipe-banner-copy { position: relative; z-index: 1; max-width: 62%; }
+.recipe-map { position: absolute; z-index: 0; right: 15px; top: 0; width: 58%; height: 100%; overflow: visible; opacity: .68; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 24%); mask-image: linear-gradient(to right, transparent, #000 24%); }
+.recipe-map path { vector-effect: non-scaling-stroke; }
+.recipe-map .map-land { fill: #d7cbb4; stroke: #aa9c82; stroke-width: 1; }
+.recipe-map .map-water { fill: #c7d2c8; stroke: none; opacity: .8; }
+.recipe-map .map-coast { fill: none; stroke: #8c9c8c; stroke-width: 1.5; }
+.recipe-map .map-major { fill: none; stroke: #95886f; stroke-width: 1.2; opacity: .65; }
+.recipe-map .map-minor { fill: none; stroke: #aa9d84; stroke-width: .7; opacity: .55; }
+.recipe-map .map-landmark { fill: none; stroke: #9a8a6e; stroke-width: 1; opacity: .7; }
+.recipe-map .map-water-label { fill: #839086; font-family: var(--sans); font-size: 6px; letter-spacing: 2px; }
+.recipe-map .map-city { fill: #756a57; font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; }
+.recipe-map .map-coordinates { fill: #968b76; font-family: var(--sans); font-size: 6px; letter-spacing: 1px; }
+.recipe-map .map-pin-pulse { fill: var(--recipe-accent); opacity: .1; }
+.recipe-map .map-pin-ring { fill: var(--paper); stroke: var(--recipe-accent); stroke-width: 1.5; }
+.recipe-map .map-pin-dot { fill: var(--recipe-accent); }
 .recipe-number { display: block; margin-bottom: 10px; color: var(--recipe-accent); font-size: 9px; font-weight: 700; letter-spacing: .15em; }
 .recipe-banner h2 { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4.3vw, 54px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
 .recipe-banner .recipe-tagline { margin: 6px 0 0; color: #777667; font-size: 12px; }
@@ -277,8 +291,85 @@ img, svg { display: block; max-width: 100%; }
 .recipes-bottom-cta h2 { margin: 0 0 5px; font-family: var(--serif); font-size: 30px; font-weight: 500; }
 .recipes-bottom-cta p { margin: 0; color: #b0bbae; font-size: 11px; }
 
+/* Pizza topping menu */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.menu-discovery { max-width: 1176px; margin: -40px auto 85px; padding: 38px 45px; border: 1px solid #ddd3bf; border-radius: 12px; background: #eee3ce; text-align: center; }
+.menu-discovery > span, .menu-overline { color: var(--tomato); font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.menu-discovery h2 { margin: 7px 0 5px; font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.25; }
+.menu-discovery p { margin: 0 auto 16px; color: #7e7d6e; font-size: 11px; }
+.menu-discovery .text-link { font-size: 10px; }
+.menu-hero { max-width: 1176px; margin: 0 auto; padding: 62px 0 68px; display: grid; grid-template-columns: 1fr 390px; align-items: center; gap: 90px; }
+.menu-hero h1 { margin: 18px 0 22px; font-family: var(--serif); font-size: clamp(50px, 5.4vw, 72px); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; }
+.menu-hero h1 em { color: var(--tomato); font-weight: 500; }
+.menu-hero-copy > p { max-width: 540px; margin: 0 0 27px; color: #737b70; font-size: 14px; line-height: 1.8; }
+.menu-poster { position: relative; min-height: 340px; padding: 34px 38px; display: flex; flex-direction: column; background: var(--green); color: var(--cream); border-radius: 4px; box-shadow: 15px 18px 0 #e9dfc9; transform: rotate(2deg); isolation: isolate; }
+.menu-poster::before { content: ""; position: absolute; z-index: -1; inset: 10px; border: 1px solid #5b6e5d; pointer-events: none; }
+.menu-poster::after { content: "✳"; position: absolute; right: 29px; top: 26px; color: var(--gold); font-size: 28px; }
+.menu-poster-small { color: #b7c1af; font-size: 8px; font-weight: 700; letter-spacing: .2em; }
+.menu-poster strong { margin-top: 25px; font-family: var(--serif); font-size: 46px; font-weight: 500; line-height: .96; letter-spacing: -.03em; }
+.menu-poster strong em { color: #e6ad52; font-weight: 500; }
+.menu-poster-rule { width: 45px; height: 2px; margin: 21px 0 15px; background: var(--tomato); }
+.menu-poster-count { display: flex; align-items: center; gap: 12px; color: #e6ad52; font-family: var(--serif); font-size: 30px; }
+.menu-poster-count small { max-width: 100px; color: #b7c1af; font-family: var(--sans); font-size: 7px; line-height: 1.5; letter-spacing: .13em; }
+.menu-poster-bottom { margin-top: auto; color: #879889; font-size: 6px; letter-spacing: .15em; }
+.pizza-menu-section { max-width: 1176px; margin: 0 auto 85px; scroll-margin-top: 20px; }
+.menu-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; padding-top: 45px; border-top: 1px solid var(--line); }
+.menu-heading h2, .topping-guide h2 { margin: 7px 0 0; font-family: var(--serif); font-size: 43px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+.menu-heading > p { margin: 0 0 4px; color: #878b80; font-size: 10px; line-height: 1.7; text-align: right; }
+.menu-heading > p strong { color: #5b6559; }
+.menu-toolbar { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.menu-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.menu-filters button { padding: 9px 14px; border: 1px solid #d4d2c5; border-radius: 30px; background: transparent; color: #72796e; font-size: 10px; font-weight: 600; transition: .2s; }
+.menu-filters button span { margin-left: 4px; opacity: .7; font-size: 8px; }
+.menu-filters button:hover, .menu-filters button.active { border-color: var(--green); background: var(--green); color: var(--cream); }
+.menu-search { width: 245px; height: 39px; flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #d4d2c5; border-radius: 30px; background: rgba(255,255,255,.4); }
+.menu-search:focus-within { border-color: var(--tomato); box-shadow: 0 0 0 3px rgba(200,78,56,.08); }
+.menu-search svg { width: 14px; flex: 0 0 auto; fill: none; stroke: #91968b; stroke-width: 1.6; }
+.menu-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 9px; }
+.menu-search input::placeholder { color: #9a9d94; }
+.menu-results { margin: 18px 0 12px; color: #95988e; font-size: 8px; letter-spacing: .05em; }
+.pizza-menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.menu-pizza-card { --pizza-accent: var(--tomato); display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: var(--paper); transition: transform .25s, box-shadow .25s; }
+.menu-pizza-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.menu-pizza-visual { position: relative; height: 238px; flex: 0 0 auto; display: grid; place-items: center; overflow: hidden; background: #eee5d4; background: color-mix(in srgb, var(--pizza-accent) 9%, #f4eddf); }
+.menu-pizza-visual::before { content: ""; position: absolute; width: 215px; height: 215px; border: 1px dashed color-mix(in srgb, var(--pizza-accent) 25%, transparent); border-radius: 50%; }
+.menu-card-number { position: absolute; z-index: 2; left: 19px; top: 17px; color: #8d8a7b; font-size: 7px; font-weight: 700; letter-spacing: .13em; }
+.menu-diet-badge { position: absolute; z-index: 2; right: 16px; top: 14px; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--pizza-accent) 30%, transparent); border-radius: 20px; color: var(--pizza-accent); font-size: 6px; font-weight: 700; letter-spacing: .08em; }
+.menu-pizza-art { position: relative; width: 200px; height: 200px; margin-top: 20px; filter: drop-shadow(0 8px 7px rgba(73,53,30,.08)); transition: transform .35s; }
+.menu-pizza-card:hover .menu-pizza-art { transform: rotate(4deg) scale(1.03); }
+.menu-pizza-content { display: flex; flex: 1; flex-direction: column; padding: 24px 25px 21px; }
+.menu-pizza-title { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.menu-pizza-title h3 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.menu-pizza-title p { margin: 6px 0 0; color: #999386; font-size: 7px; line-height: 1.5; }
+.menu-heat { flex: 0 0 auto; margin-top: 3px; color: #9a998d; font-size: 6px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.menu-heat.heat-1 { color: #b77a3e; } .menu-heat.heat-2, .menu-heat.heat-3 { color: #b84a36; }
+.menu-pizza-description { min-height: 52px; margin: 17px 0 19px; color: #747d71; font-size: 10px; line-height: 1.75; }
+.menu-ingredients { padding-top: 16px; border-top: 1px solid #e5e0d4; }
+.menu-ingredients > span { color: var(--pizza-accent); font-size: 7px; font-weight: 700; letter-spacing: .12em; }
+.menu-ingredients ul { margin: 10px 0 20px; padding: 0; list-style: none; }
+.menu-ingredients li { position: relative; padding: 3px 0 3px 12px; color: #6f776c; font-size: 9px; line-height: 1.5; }
+.menu-ingredients li::before { content: ""; position: absolute; left: 0; top: 10px; width: 3px; height: 3px; border-radius: 50%; background: var(--pizza-accent); opacity: .65; }
+.menu-dough-link { display: flex; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid #e5e0d4; color: var(--pizza-accent); font-size: 8px; font-weight: 700; }
+.menu-dough-link span { font-size: 13px; }
+.menu-empty { padding: 70px 20px; border: 1px dashed #ccc7b8; border-radius: 12px; text-align: center; }
+.menu-empty > span { color: var(--tomato); font-size: 30px; }
+.menu-empty h3 { margin: 8px 0 3px; font-family: var(--serif); font-size: 27px; }
+.menu-empty p { color: #858a80; font-size: 11px; }
+.menu-empty button { padding: 8px 15px; border: 1px solid var(--green); border-radius: 4px; background: transparent; color: var(--green); font-size: 10px; font-weight: 700; }
+.topping-guide { max-width: 1176px; margin: 0 auto 70px; padding: 42px 45px; border: 1px solid var(--line); border-radius: 12px; background: #eee4d1; }
+.topping-guide h2 { font-size: 34px; }
+.topping-guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-top: 30px; }
+.topping-guide-grid article { padding-top: 18px; border-top: 1px solid #d6cbb7; }
+.topping-guide-grid article > span { color: var(--tomato); font-size: 8px; font-weight: 700; }
+.topping-guide-grid h3 { margin: 7px 0; font-family: var(--serif); font-size: 19px; font-weight: 600; }
+.topping-guide-grid p { margin: 0; color: #7d8074; font-size: 10px; line-height: 1.75; }
+
 @media (max-width: 1100px) {
-  .wisdom-section, .recipe-book, .recipes-bottom-cta { margin-left: 32px; margin-right: 32px; }
+  .wisdom-section, .recipe-book, .recipes-bottom-cta, .menu-discovery, .pizza-menu-section, .topping-guide { margin-left: 32px; margin-right: 32px; }
+  .menu-hero { margin: 0 32px; grid-template-columns: 1fr 340px; gap: 45px; }
+  .menu-poster { min-height: 320px; }
+  .pizza-menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-pizza-description { min-height: 35px; }
   .main-nav { margin-right: 10px; }
   .hero { gap: 15px; }
   .hero-art { transform: scale(.87); margin: -30px; }
@@ -313,7 +404,15 @@ img, svg { display: block; max-width: 100%; }
   .footer-top { flex-wrap: wrap; padding: 35px 0; }
   .recipes-hero { grid-template-columns: 1fr; gap: 20px; padding: 50px 25px 35px; }
   .recipe-jump-wrap { padding: 0 25px 40px; }
-  .recipe-book, .recipes-bottom-cta { margin-left: 24px; margin-right: 24px; }
+  .recipe-book, .recipes-bottom-cta, .menu-discovery, .pizza-menu-section, .topping-guide { margin-left: 24px; margin-right: 24px; }
+  .menu-hero { margin: 0 25px; padding: 48px 0 55px; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .menu-hero > * { min-width: 0; }
+  .menu-hero-copy { max-width: 620px; }
+  .menu-poster { width: 100%; max-width: 390px; min-height: 315px; justify-self: center; }
+  .menu-toolbar { flex-direction: column; align-items: stretch; }
+  .menu-search { width: 100%; }
+  .topping-guide-grid { grid-template-columns: 1fr; gap: 18px; }
+  .recipe-map { width: 70%; opacity: .48; }
   .recipe-body { grid-template-columns: 1fr; }
   .recipe-ingredients { border-right: 0; border-bottom: 1px solid #e3dfd3; }
   .recipe-meta { grid-template-columns: repeat(2, 1fr); }
@@ -327,8 +426,8 @@ img, svg { display: block; max-width: 100%; }
   .site-header { flex-wrap: wrap; gap: 0; padding-top: 18px; }
   .brand { font-size: 30px; }
   .brand-mark { width: 34px; height: 34px; }
-  .main-nav { order: 3; width: 100%; height: 48px; justify-content: center; gap: 45px; margin-top: 13px; border-top: 1px solid var(--line); }
-  .main-nav a { font-size: 11px; }
+  .main-nav { order: 3; width: 100%; height: 48px; justify-content: center; gap: 22px; margin-top: 13px; border-top: 1px solid var(--line); }
+  .main-nav a { font-size: 10px; }
   .hero { padding-top: 40px; }
   .hero h1 { font-size: 49px; }
   .hero-intro { font-size: 14px; }
@@ -364,6 +463,27 @@ img, svg { display: block; max-width: 100%; }
   .recipe-ingredients, .recipe-method { padding: 29px 25px; }
   .recipe-footer { padding: 14px 25px; }
   .recipes-bottom-cta { padding: 30px 25px; flex-direction: column; align-items: start; }
+  .menu-hero { margin: 0 22px; padding-top: 40px; }
+  .menu-hero h1 { font-size: 47px; }
+  .menu-hero-copy > p { font-size: 13px; }
+  .menu-poster { min-height: 290px; padding: 30px; box-shadow: 9px 11px 0 #e9dfc9; transform: none; }
+  .menu-poster strong { font-size: 41px; }
+  .menu-heading { flex-direction: column; align-items: start; gap: 13px; padding-top: 35px; }
+  .menu-heading h2 { font-size: 37px; }
+  .menu-heading > p { text-align: left; }
+  .menu-filters { gap: 6px; }
+  .menu-filters button { padding: 8px 11px; font-size: 9px; }
+  .pizza-menu-grid { grid-template-columns: 1fr; }
+  .menu-pizza-visual { height: 250px; }
+  .menu-pizza-art { width: 210px; height: 210px; }
+  .menu-pizza-title h3 { font-size: 27px; }
+  .menu-pizza-description { min-height: 0; }
+  .menu-discovery { margin-top: -35px; padding: 30px 22px; }
+  .menu-discovery h2 { font-size: 27px; }
+  .topping-guide { padding: 30px 25px; }
+  .topping-guide h2 { font-size: 29px; }
+  .recipe-banner-copy { max-width: 70%; }
+  .recipe-map { right: -35px; width: 100%; opacity: .35; }
 }
 
 @media print {
