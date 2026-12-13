@@ -20,4 +20,4 @@ Then visit `http://localhost:8000`.
 
 ## GitHub Pages
 
-The site is deployed from the root of the `main` branch. `CNAME` configures the custom domain **pizza.parsasam.ir**. For the domain to resolve, create a DNS `CNAME` record pointing `pizza` to `TroddenSpade.github.io`.
+The site is deployed from the root of the `main` branch. `CNAME` configures the custom domain **forno.parsasam.ir**. For the domain to resolve, create a DNS `CNAME` record pointing `forno` to `TroddenSpade.github.io`.
